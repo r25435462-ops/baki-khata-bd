@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>বাকির খাতা</title>
+<meta name="claude:search" content="বাংলায় একটি ডিজিটাল বাকির খাতা। ছোট দোকানদার বা বিক্রেতা গ্রাহক যোগ করে বাকি ও জমার হিসাব রাখতে পারেন এবং মোট পাওনা দেখতে পারেন। সহজ খাতা বা হিসাবের অ্যাপের মতো দেখতে।">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f6b4f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#f3f6f4;--card:#fff;--ink:#14231c;--mute:#5f7168;--line:#dbe4df;--main:#0f6b4f;--onmain:#fff;--due:#b3261e;--paid:#0f6b4f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1713;--card:#16231d;--ink:#e8f1ec;--mute:#93a79c;--line:#27382f;--main:#3fbf93;--onmain:#06231a;--due:#ff8a80;--paid:#3fbf93}}
+:root[data-theme="dark"]{--bg:#0e1713;--card:#16231d;--ink:#e8f1ec;--mute:#93a79c;--line:#27382f;--main:#3fbf93;--onmain:#06231a;--due:#ff8a80;--paid:#3fbf93}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;font-size:16px;line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:4px 0 12px}
+.total{background:var(--main);color:var(--onmain);border-radius:14px;padding:14px}
+.total small{opacity:.85;font-size:15px}
+.total b{display:block;font-size:32px;line-height:1.2;font-weight:700;font-variant-numeric:tabular-nums}
+input,button{font:inherit}
+input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+input:focus-visible,button:focus-visible{outline:3px solid var(--main);outline-offset:1px}
+button{border:0;border-radius:10px;padding:12px 16px;cursor:pointer;background:var(--main);color:var(--onmain);font-weight:500}
+button.ghost{background:transparent;color:var(--main);border:1px solid var(--line)}
+button.red{background:var(--due);color:#fff}
+.row{display:flex;gap:8px;margin:12px 0}
+.item{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);margin-bottom:8px;padding:14px;font-weight:400}
+.item span small{display:block;color:var(--mute);font-size:14px}
+.due{color:var(--due);font-weight:700;font-size:17px}.paid{color:var(--paid);font-weight:700;font-size:17px}
+.empty{color:var(--mute);text-align:center;padding:28px 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.tx{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.tx:last-child{border:0}.tx small{color:var(--mute);display:block;font-size:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.msg{color:var(--mute);font-size:14px;margin:6px 0 0}
+a.btn{flex:1;text-align:center;text-decoration:none;padding:12px 16px;border-radius:10px;background:var(--main);color:var(--onmain);font-weight:500}
+.total{background:linear-gradient(135deg,var(--main),color-mix(in srgb,var(--main) 65%,#000));box-shadow:0 6px 18px rgba(15,107,79,.22)}
+.card{box-shadow:0 1px 4px rgba(0,0,0,.07)}
+button{transition:transform .08s,opacity .15s}button:active{transform:scale(.97)}
+.item{border-radius:14px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.av{width:42px;height:42px;border-radius:50%;background:var(--main);color:var(--onmain);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;flex:none;margin-right:12px;font-style:normal}
+h1{letter-spacing:.2px}
+@media (display-mode:standalone){#inst{display:none!important}}
+.pill{border:1px solid var(--line);border-radius:999px;padding:4px 14px;background:var(--card);color:var(--main);text-decoration:none;font-size:15px;font-weight:600}
+.sec{font-weight:700;margin:20px 0 8px;font-size:16px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<button id="inst" style="display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;padding:14px 22px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.3);font-size:17px;white-space:nowrap">📲 অ্যাপ ইনস্টল করুন</button>
+<script>
+var KEY="baki-khata-v1",S={c:[],view:null,q:"",ask:false,type:null,splash:true,group:null,calc:false,ce:"",en:false,shr:false,gm:null};
+var EKEY="baki-khata-email";
+function load(){try{var r=localStorage.getItem(KEY);if(r)S.c=JSON.parse(r)||[]}catch(e){}try{S.email=localStorage.getItem(EKEY)||null}catch(e){}try{S.en=localStorage.getItem("baki-khata-digits")==="en"}catch(e){}try{S.pin=localStorage.getItem(PKEY)||null}catch(e){}}
+function gate(a){a.innerHTML='<h1>বাকির খাতা</h1><div class="card"><b>শুরুতে আপনার ইমেইল দিন</b><p class="msg">ইমেইলটা এই ফোনে সংরক্ষিত থাকবে।</p><input id="em" type="email" inputmode="email" placeholder="example@gmail.com" autocomplete="email" style="margin:10px 0"><button id="ems" style="width:100%">চালিয়ে যান</button><p class="msg" id="emerr"></p></div>';
+ document.getElementById("ems").onclick=function(){var v=document.getElementById("em").value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){document.getElementById("emerr").textContent="সঠিক ইমেইল লিখুন।";return}S.email=v;try{localStorage.setItem(EKEY,v)}catch(e){}render()}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S.c))}catch(e){}}
+function bn(n){return Number(n).toLocaleString(S.en?"en-US":"bn-BD")}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function bal(c){return c.tx.reduce(function(a,t){return a+(t.t==="due"?t.amt:-t.amt)},0)}
+function dkey(ms){var d=new Date(ms);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)}
+function today(){var d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)}
+function fmt(d){return new Date(d).toLocaleDateString(S.en?"en-GB":"bn-BD",{day:"numeric",month:"short",year:"numeric"})}
+function find(id){return S.c.filter(function(c){return c.id===id})[0]}
+function L(n){return '<svg viewBox="0 0 96 96" width="'+n+'" height="'+n+'" aria-hidden="true"><rect width="96" height="96" rx="22" style="fill:var(--main)"/><rect x="26" y="22" width="46" height="54" rx="6" style="fill:var(--onmain)"/><rect x="26" y="22" width="10" height="54" rx="4" style="fill:var(--main);opacity:.3"/><text x="54" y="59" text-anchor="middle" font-size="28" font-weight="700" style="fill:var(--main)" font-family="Hind Siliguri,sans-serif">৳</text></svg>'}
+function splash(a){a.innerHTML='<div style="min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px"><button id="go" style="background:none;padding:0;border-radius:24px" aria-label="খাতা খুলুন">'+L(120)+'</button><h1 style="font-size:32px;margin:0">বাকির খাতা</h1><p class="msg" style="margin:0">দোকানের বাকি ও জমার হিসাব</p><button id="go2" style="padding:14px 36px;font-size:18px;margin-top:8px">খাতা খুলুন</button></div>';
+ var go=function(){S.splash=false;render()};document.getElementById("go").onclick=go;document.getElementById("go2").onclick=go}
+var PKEY="baki-khata-pin";
+function nd(t){return String(t).replace(/[০-৯]/g,function(c){return "০১২৩৪৫৬৭৮৯".indexOf(c)})}
+function hp(p){p=nd(p);var h=5381;for(var i=0;i<p.length;i++)h=((h<<5)+h+p.charCodeAt(i))|0;return String(h)}
+function lockScr(a){a.innerHTML='<div style="min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px">'+L(72)+'<h1 style="margin:0">পিন দিন</h1><input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••" style="max-width:200px;text-align:center;font-size:24px;letter-spacing:6px"><button id="pgo" style="width:200px">খুলুন</button><p class="msg" id="pe"></p><a href="#" id="pf" style="color:var(--main);font-size:15px">পিন ভুলে গেছি</a></div>';
+ var go=function(){var v=document.getElementById("pin").value;if(hp(v)===S.pin){S.unlocked=true;render()}else{document.getElementById("pe").textContent="পিন ভুল হয়েছে।";document.getElementById("pin").value=""}};
+ document.getElementById("pgo").onclick=go;document.getElementById("pin").onkeydown=function(e){if(e.key==="Enter")go()};
+ var ask=false;document.getElementById("pf").onclick=function(e){e.preventDefault();var pe=document.getElementById("pe");if(!ask){ask=true;pe.textContent="সতর্কতা: পিন রিসেট করলে এই ফোনের সব হিসাব মুছে যাবে। ব্যাকআপ থেকে ফেরত আনা যাবে। নিশ্চিত হলে আবার চাপুন।";return}S.c=[];save();S.pin=null;try{localStorage.removeItem(PKEY)}catch(x){}S.unlocked=true;render()}}
+function render(){var a=document.getElementById("app");if(S.splash)return splash(a);if(S.pin&&!S.unlocked)return lockScr(a);if(!S.email)return gate(a);S.gm?gameView(a):S.view?detail(a,find(S.view)):S.group?groupView(a):home(a)}
+function home(a){
+ var total=S.c.reduce(function(s,c){return s+Math.max(bal(c),0)},0);
+ var list=S.c.filter(function(c){return c.name.toLowerCase().indexOf(S.q.toLowerCase())>-1});
+ var td=today(),tm=td.slice(0,7),tdD=0,tdP=0,mD=0,mP=0,gv=0,rc=0,owing=0,cleared=0;S.c.forEach(function(c){var d=0,p=0;c.tx.forEach(function(t){var k=dkey(t.d),du=t.t==="due";if(du)d+=t.amt;else p+=t.amt;if(k===td){if(du)tdD+=t.amt;else tdP+=t.amt}if(k.slice(0,7)===tm){if(du)mD+=t.amt;else mP+=t.amt}});gv+=d;rc+=p;if(d>0){if(d-p>0)owing++;else cleared++}});
+ var box=function(l,v,k,g){var inner='<p class="msg" style="margin:0">'+l+(g?' ›':'')+'</p><div class="'+k+'" style="font-size:18px;font-weight:700">'+v+'</div>';return g?'<button class="card" data-g="'+g+'" style="margin:0;text-align:left;width:100%;color:var(--ink);font-weight:400">'+inner+'</button>':'<div class="card" style="margin:0">'+inner+'</div>'};
+ var trow=function(t,dv,pv){return '<div class="card" style="margin:0"><p class="msg" style="margin:0 0 4px">'+t+'</p><div style="display:flex;justify-content:space-between"><span>বাকি দিয়েছেন</span><span class="due">৳ '+bn(dv)+'</span></div><div style="display:flex;justify-content:space-between"><span>জমা পেয়েছেন</span><span class="paid">৳ '+bn(pv)+'</span></div></div>'};
+ var TM='<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">'+trow("আজকের হিসাব",tdD,tdP)+trow("এই মাসের হিসাব",mD,mP)+'</div>';
+ var SUM='<p class="sec">সব মিলিয়ে হিসাব</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">'+box("মোট বাকি দেওয়া","৳ "+bn(gv),"due")+box("মোট জমা পাওয়া","৳ "+bn(rc),"paid")+box("এখনো বাকি আছে",bn(owing)+" জন","due","owing")+box("পুরো শোধ করেছে",bn(cleared)+" জন","paid","cleared")+'</div>';
+ var h='<div style="display:flex;align-items:center;gap:10px;margin-bottom:4px">'+L(40)+'<h1 style="margin:0;flex:1">বাকির খাতা</h1><a href="#" id="dgt" class="pill">'+(S.en?"১২৩":"123")+'</a></div><p class="msg" style="margin:0 0 14px">'+esc(S.email)+' · <a href="#" id="emch" style="color:var(--main)">ইমেইল বদলান</a></p><div class="total"><small>মোট পাওনা (আপনি পাবেন)</small><b>৳ '+bn(total)+'</b></div>'+TM+SUM+
+ '<p class="sec">নতুন গ্রাহক যোগ করুন</p><input id="nm" placeholder="গ্রাহকের নাম" autocomplete="off"><div class="row"><input id="ph" type="tel" inputmode="tel" placeholder="ফোন নম্বর (ঐচ্ছিক)"><button id="add">যোগ করুন</button></div>';
+ h+=calcHtml();
+ if(S.c.length)h+='<p class="sec">গ্রাহকের তালিকা · '+bn(S.c.length)+' জন</p>';
+ if(S.c.length>3)h+='<input id="q" placeholder="নাম খুঁজুন" value="'+esc(S.q)+'" style="margin-bottom:12px">';
+ if(!S.c.length)h+='<div class="empty">এখনো কোনো গ্রাহক নেই। উপরে নাম লিখে প্রথম গ্রাহক যোগ করুন।</div>';
+ list.forEach(function(c){var b=bal(c);
+  h+='<button class="item" data-id="'+c.id+'" style="border-left:4px solid '+(b>0?"var(--due)":"var(--paid)")+'"><span style="display:flex;align-items:center"><i class="av">'+esc(c.name.charAt(0))+'</i><span>'+esc(c.name)+'<small>'+bn(c.tx.length)+'টি লেনদেন</small></span></span><span class="'+(b>0?"due":"paid")+'">৳ '+bn(Math.abs(b))+'<small>'+(b>0?"পাবেন":b<0?"অগ্রিম":"শোধ")+'</small></span></button>'});
+ h+=S.pin?'<div class="card"><b>🔒 পিন চালু আছে</b><div class="row"><input id="op" type="password" inputmode="numeric" maxlength="4" placeholder="বর্তমান পিন"><button class="ghost" id="poff">বন্ধ করুন</button></div><p class="msg" id="pmsg"></p></div>':'<div class="card"><b>🔒 পিন লক</b><p class="msg">৪ সংখ্যার পিন দিলে অন্য কেউ খাতা খুলতে পারবে না।</p><div class="row"><input id="np" type="password" inputmode="numeric" maxlength="4" placeholder="নতুন ৪ সংখ্যার পিন"><button id="pset">চালু করুন</button></div><p class="msg" id="pmsg"></p></div>';
+ h+='<div class="card"><b>ব্যাকআপ</b><p class="msg">হিসাব শুধু এই ফোনের ব্রাউজারে জমা থাকে। তাই মাঝেমধ্যে ব্যাকআপ নিয়ে রাখুন।</p><div class="row"><button id="bkmake" style="flex:1">ব্যাকআপ তৈরি করুন</button><button class="ghost" id="bkload" style="flex:1">ফেরত আনুন</button></div><textarea id="bk" rows="4" placeholder="ব্যাকআপ তৈরি করলে লেখাটা এখানে আসবে। ফেরত আনতে চাইলে সেভ করা লেখাটা এখানে পেস্ট করুন।" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-size:14px"></textarea><p class="msg" id="bkmsg"></p></div>';
+ h+='<div class="row" style="margin-top:12px"><button class="ghost" id="gmo" style="flex:1">🎮 গেম খেলুন</button>'+shareBtn()+'</div>';
+ h+=shareHtml();
+ a.innerHTML=h;
+ document.getElementById("add").onclick=function(){var v=document.getElementById("nm").value.trim();if(!v)return;S.c.unshift({id:String(Date.now()),name:v,ph:document.getElementById("ph").value.trim(),tx:[]});save();render()};
+ document.getElementById("nm").onkeydown=function(e){if(e.key==="Enter")document.getElementById("add").click()};
+  var ps=document.getElementById("pset");if(ps)ps.onclick=function(){var v=nd(document.getElementById("np").value.trim());if(!/^\d{4}$/.test(v)){document.getElementById("pmsg").textContent="ঠিক ৪টা সংখ্যা লিখুন।";return}S.pin=hp(v);try{localStorage.setItem(PKEY,S.pin)}catch(x){}S.unlocked=true;render()};
+ var pf=document.getElementById("poff");if(pf)pf.onclick=function(){if(hp(document.getElementById("op").value.trim())!==S.pin){document.getElementById("pmsg").textContent="পিন ভুল হয়েছে।";return}S.pin=null;try{localStorage.removeItem(PKEY)}catch(x){}render()};
+ Array.prototype.forEach.call(a.querySelectorAll("[data-g]"),function(b){b.onclick=function(){S.group=b.dataset.g;render();window.scrollTo(0,0)}});
+ var ct=document.getElementById("ctog");if(ct)ct.onclick=function(){S.calc=!S.calc;render()};
+ Array.prototype.forEach.call(a.querySelectorAll("[data-k]"),function(b){b.onclick=function(){calcKey(b.dataset.k)}});
+ var dg=document.getElementById("dgt");if(dg)dg.onclick=function(e){e.preventDefault();S.en=!S.en;try{localStorage.setItem("baki-khata-digits",S.en?"en":"bn")}catch(x){}render()};
+ var st=document.getElementById("shtog");if(st)st.onclick=function(){S.shr=!S.shr;render();if(S.shr)window.scrollTo(0,document.body.scrollHeight)};
+ Array.prototype.forEach.call(a.querySelectorAll("[data-sh]"),function(b){b.onclick=function(){shDo(b.dataset.sh)}});
+ var gmo=document.getElementById("gmo");if(gmo)gmo.onclick=function(){S.gm="menu";render();window.scrollTo(0,0)};
+ document.getElementById("emch").onclick=function(e){e.preventDefault();S.email=null;try{localStorage.removeItem(EKEY)}catch(x){}render()};
+ var bk=document.getElementById("bk"),bm=document.getElementById("bkmsg");
+ document.getElementById("bkmake").onclick=function(){bk.value=JSON.stringify(S.c);bk.focus();bk.select();var ok=false;try{if(navigator.clipboard){navigator.clipboard.writeText(bk.value);ok=true}}catch(e){}bm.textContent=ok?"কপি হয়েছে। এবার এটা নোট বা WhatsApp-এ নিজেকে পাঠিয়ে রাখুন।":"লেখাটা সিলেক্ট হয়েছে। কপি করে নোট বা WhatsApp-এ নিজেকে পাঠিয়ে রাখুন।"};
+ document.getElementById("bkload").onclick=function(){try{var d=JSON.parse(bk.value);if(!Array.isArray(d))throw 0;S.c=d;save();render()}catch(e){bm.textContent="ব্যাকআপের লেখাটা ঠিক নেই। সম্পূর্ণ লেখাটা পেস্ট করে আবার চেষ্টা করুন।"}};
+ var q=document.getElementById("q");if(q)q.oninput=function(){S.q=q.value;var p=q.selectionStart;render();var n=document.getElementById("q");n.focus();n.setSelectionRange(p,p)};
+ Array.prototype.forEach.call(a.querySelectorAll(".item"),function(b){b.onclick=function(){S.view=b.dataset.id;S.type=null;S.ask=false;render();window.scrollTo(0,0)}});
+}
+var CK=["C","⌫","÷","×","7","8","9","−","4","5","6","+","1","2","3",".","0","00"];
+function bd(t){if(S.en)return String(t);return String(t).replace(/\d/g,function(d){return "০১২৩৪৫৬৭৮৯"[d]})}
+function calcHtml(){
+ var h='<button class="ghost" id="ctog" style="width:100%;margin-bottom:8px">🧮 ক্যালকুলেটর '+(S.calc?"▲":"▼")+'</button>';
+ if(!S.calc)return h;
+ h+='<div class="card" style="margin-top:0"><div id="cdis" style="text-align:right;font-size:30px;font-weight:700;min-height:44px;word-break:break-all">'+(bd(S.ce)||"০")+'</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px">';
+ CK.forEach(function(k){var op="C⌫÷×−+=".indexOf(k)>-1;h+='<button data-k="'+k+'" class="'+(op?"":"ghost")+'" style="padding:12px 0;font-size:20px;font-weight:600'+(k==="0"||k==="00"?";grid-column:span 2":"")+'">'+(op?k:bd(k))+'</button>'});
+ return h+'</div><button data-k="=" style="width:100%;margin-top:8px;padding:14px 0;font-size:18px;font-weight:700">= উত্তর দেখুন</button></div>';
+}
+function calcKey(k){
+ var e=S.ce;
+ if(k==="C")e="";
+ else if(k==="⌫")e=e.slice(0,-1);
+ else if(k==="="){try{var ex=e.replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-");if(/^[0-9+\-*\/.]+$/.test(ex)){ex=ex.replace(/(^|[^0-9.])0+(?=[0-9])/g,"$1");var r=Function("return ("+ex+")")();if(isFinite(r))e=String(Math.round(r*1e8)/1e8)}}catch(x){}}
+ else e+=k;
+ S.ce=e;var d=document.getElementById("cdis");if(d)d.textContent=bd(e)||"০";
+}
+var SHT="বাকির খাতা: দোকানের বাকি ও জমার হিসাব রাখার সহজ বাংলা অ্যাপ। এখানে খুলুন: ";
+function shUrl(){return location.origin+location.pathname}
+function shareBtn(){return '<button class="ghost" id="shtog" style="flex:1">📤 বন্ধুদের শেয়ার '+(S.shr?"▲":"▼")+'</button>'}
+function shareHtml(){
+ var h="";if(!S.shr)return h;
+ var o=[["📲 সব অ্যাপের তালিকা","all"],["Facebook","fb"],["Messenger","ms"],["WhatsApp","wa"],["Telegram","tg"],["SMS","sm"],["ইমেইল","em"],["🔗 লিঙ্ক কপি","cp"]];
+ h+='<div class="card" style="margin-top:8px"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">';
+ o.forEach(function(x){h+='<button class="ghost" data-sh="'+x[1]+'" style="padding:12px 4px">'+x[0]+'</button>'});
+ return h+'</div><p class="msg" id="shmsg"></p></div>';
+}
+function shDo(k){
+ var u=shUrl(),t=SHT+u,e=encodeURIComponent,m=document.getElementById("shmsg");
+ if(k==="all"){if(navigator.share){navigator.share({title:"বাকির খাতা",text:SHT,url:u}).catch(function(){})}else if(m)m.textContent="এই ব্রাউজারে সব অ্যাপের তালিকা খোলে না। নিচের যেকোনো একটা বেছে নিন।";return}
+ if(k==="cp"){var ok=false;try{if(navigator.clipboard){navigator.clipboard.writeText(u);ok=true}}catch(x){}if(m)m.textContent=ok?"লিঙ্ক কপি হয়েছে। যেকোনো অ্যাপে পেস্ট করুন।":"কপি হয়নি। লিঙ্ক: "+u;return}
+ var l={fb:"https://www.facebook.com/sharer/sharer.php?u="+e(u),ms:"fb-messenger://share/?link="+e(u),wa:"https://wa.me/?text="+e(t),tg:"https://t.me/share/url?url="+e(u)+"&text="+e(SHT),sm:"sms:?body="+e(t),em:"mailto:?subject="+e("বাকির খাতা")+"&body="+e(t)}[k];
+ if(l){if(k==="ms"||k==="sm"||k==="em")location.href=l;else window.open(l,"_blank")}
+}
+function gMem(box){
+ var em=["🍎","🍌","🍇","🍉","🍋","🥭"],d=em.concat(em).sort(function(){return Math.random()-.5}),op=[],mt={},mv=0,lk=false;
+ function draw(){
+  var h='<p class="msg">চাল: '+bn(mv)+'</p><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">';
+  d.forEach(function(x,i){var sh=mt[i]||op.indexOf(i)>-1;h+='<button data-i="'+i+'" class="'+(sh?"ghost":"")+'" style="font-size:30px;padding:14px 0'+(mt[i]?";opacity:.45":"")+'">'+(sh?x:"?")+'</button>'});
+  h+='</div>';
+  if(Object.keys(mt).length===12)h+='<p class="paid" style="margin-top:12px">🎉 সব মিলেছে! মোট চাল: '+bn(mv)+'</p><button id="ag" style="margin-top:8px">আবার খেলুন</button>';
+  box.innerHTML=h;
+  Array.prototype.forEach.call(box.querySelectorAll("[data-i]"),function(b){b.onclick=function(){var i=+b.dataset.i;if(lk||mt[i]||op.indexOf(i)>-1)return;op.push(i);if(op.length===2){mv++;if(d[op[0]]===d[op[1]]){mt[op[0]]=1;mt[op[1]]=1;op=[]}else{lk=true;draw();setTimeout(function(){op=[];lk=false;draw()},700);return}}draw()}});
+  var ag=document.getElementById("ag");if(ag)ag.onclick=function(){gMem(box)};
+ }
+ draw();
+}
+function gTtt(box){
+ var b=["","","","","","","","",""],over=false,msg="আপনি ❌, কম্পিউটার ⭕। আপনার চাল।";
+ var L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+ function win(p){return L.some(function(l){return l.every(function(i){return b[i]===p})})}
+ function find(p){for(var k=0;k<L.length;k++){var l=L[k],c=l.filter(function(i){return b[i]===p}).length,e=l.filter(function(i){return b[i]===""});if(c===2&&e.length===1)return e[0]}return -1}
+ function ai(){var m=find("O");if(m<0)m=find("X");if(m<0&&b[4]==="")m=4;if(m<0){var f=[];b.forEach(function(v,i){if(v==="")f.push(i)});m=f[Math.floor(Math.random()*f.length)]}b[m]="O"}
+ function full(){return b.every(function(v){return v})}
+ function draw(){
+  var h='<p class="msg">'+msg+'</p><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">';
+  b.forEach(function(v,i){h+='<button data-i="'+i+'" class="ghost" style="font-size:34px;padding:20px 0">'+(v==="X"?"❌":v==="O"?"⭕":"")+'</button>'});
+  h+='</div>'+(over?'<button id="ag" style="margin-top:12px">আবার খেলুন</button>':'');
+  box.innerHTML=h;
+  Array.prototype.forEach.call(box.querySelectorAll("[data-i]"),function(x){x.onclick=function(){var i=+x.dataset.i;if(over||b[i])return;b[i]="X";if(win("X")){msg="🎉 আপনি জিতেছেন!";over=true}else if(full()){msg="ড্র হয়েছে।";over=true}else{ai();if(win("O")){msg="কম্পিউটার জিতেছে। আবার চেষ্টা করুন!";over=true}else if(full()){msg="ড্র হয়েছে।";over=true}}draw()}});
+  var ag=document.getElementById("ag");if(ag)ag.onclick=function(){gTtt(box)};
+ }
+ draw();
+}
+function gNum(box){
+ var n=1+Math.floor(Math.random()*100),t=0,msg="১ থেকে ১০০-র মধ্যে একটা সংখ্যা ভাবা হয়েছে। ধরুন তো!",done=false;
+ function draw(){
+  box.innerHTML='<p class="msg">'+msg+'</p>'+(done?'<button id="ag">আবার খেলুন</button>':'<div class="row"><input id="gi" type="number" inputmode="numeric" placeholder="আপনার অনুমান"><button id="gok">দেখুন</button></div>')+'<p class="msg">চেষ্টা: '+bn(t)+'</p>';
+  var ok=document.getElementById("gok");if(ok)ok.onclick=function(){var v=parseInt(nd(document.getElementById("gi").value),10);if(!(v>=1&&v<=100)){msg="১ থেকে ১০০-র মধ্যে একটা সংখ্যা লিখুন।"}else{t++;if(v===n){msg="🎉 ঠিক ধরেছেন! "+bn(t)+" বারে পেরেছেন।";done=true}else msg=v<n?"আরও বড় সংখ্যা ধরুন।":"আরও ছোট সংখ্যা ধরুন।"}draw()};
+  var ag=document.getElementById("ag");if(ag)ag.onclick=function(){gNum(box)};
+ }
+ draw();
+}
+function gCar(box){
+ box.innerHTML='<p class="msg" id="cs">স্কোর: ০ · বাম বা ডান বোতাম চাপুন</p><canvas id="cv" width="300" height="420" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;background:#3a3f45"></canvas><div class="row" style="max-width:300px;margin:12px auto"><button id="cl" style="flex:1;font-size:24px;touch-action:manipulation">◀</button><button id="cr" style="flex:1;font-size:24px;touch-action:manipulation">▶</button></div><button id="cag" class="ghost" style="width:100%">আবার শুরু</button>';
+ var cv=document.getElementById("cv"),x=cv.getContext("2d"),ln=1,ob=[],sc=0,sp=3,over=false,fr=0;
+ function car(l,y,c){var cx=l*100+25;x.fillStyle=c;x.fillRect(cx,y,50,80);x.fillStyle="rgba(255,255,255,.55)";x.fillRect(cx+6,y+14,38,18);x.fillRect(cx+6,y+50,38,12)}
+ function loop(){
+  if(!document.body.contains(cv))return;
+  x.clearRect(0,0,300,420);
+  x.strokeStyle="rgba(255,255,255,.4)";x.setLineDash([16,16]);x.lineDashOffset=-fr*sp;[100,200].forEach(function(px){x.beginPath();x.moveTo(px,0);x.lineTo(px,420);x.stroke()});
+  fr++;
+  if(!over){
+   if(fr%Math.max(26,70-Math.floor(sc/5)*4)===0)ob.push({l:Math.floor(Math.random()*3),y:-80});
+   ob.forEach(function(o){o.y+=sp});
+   ob=ob.filter(function(o){if(o.y>420){sc++;if(sc%5===0)sp+=.4;return false}return true});
+   ob.forEach(function(o){if(o.l===ln&&o.y+80>330&&o.y<410)over=true});
+   document.getElementById("cs").textContent="স্কোর: "+bn(sc)+(over?" · 💥 ধাক্কা লেগেছে!":"");
+  }
+  ob.forEach(function(o){car(o.l,o.y,"#d33")});car(ln,330,"#1a8f5a");
+  requestAnimationFrame(loop);
+ }
+ var L=function(){ln=Math.max(0,ln-1)},R=function(){ln=Math.min(2,ln+1)};
+ document.getElementById("cl").onclick=L;document.getElementById("cr").onclick=R;
+ cv.onclick=function(e){var r=cv.getBoundingClientRect();(e.clientX-r.left<r.width/2)?L():R()};
+ document.getElementById("cag").onclick=function(){gCar(box)};
+ loop();
+}
+function gSnake(box){
+ box.innerHTML='<p class="msg" id="ss">স্কোর: ০</p><canvas id="sv" width="300" height="300" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;background:var(--card);border:1px solid var(--line)"></canvas><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:240px;margin:12px auto 0"><span></span><button id="su" style="touch-action:manipulation">▲</button><span></span><button id="sl" style="touch-action:manipulation">◀</button><button id="sd" style="touch-action:manipulation">▼</button><button id="sr" style="touch-action:manipulation">▶</button></div><button id="sag" class="ghost" style="width:100%;margin-top:12px">আবার শুরু</button>';
+ var cv=document.getElementById("sv"),x=cv.getContext("2d"),N=15,C=20,sn=[{x:7,y:7}],d={x:1,y:0},nx={x:1,y:0},f={x:3,y:3},sc=0,over=false;
+ function place(){do{f={x:Math.floor(Math.random()*N),y:Math.floor(Math.random()*N)}}while(sn.some(function(p){return p.x===f.x&&p.y===f.y}))}
+ function go(a,b){if(sn.length>1&&d.x===-a&&d.y===-b)return;nx={x:a,y:b}}
+ function paint(){x.clearRect(0,0,300,300);x.fillStyle="#d33";x.fillRect(f.x*C+2,f.y*C+2,C-4,C-4);x.fillStyle="#1a8f5a";sn.forEach(function(p){x.fillRect(p.x*C+1,p.y*C+1,C-2,C-2)})}
+ var tm=setInterval(function(){
+  if(!document.body.contains(cv)){clearInterval(tm);return}
+  if(over)return;
+  d=nx;var h={x:sn[0].x+d.x,y:sn[0].y+d.y};
+  if(h.x<0||h.y<0||h.x>=N||h.y>=N||sn.some(function(p){return p.x===h.x&&p.y===h.y})){over=true;document.getElementById("ss").textContent="স্কোর: "+bn(sc)+" · 💥 শেষ!";return}
+  sn.unshift(h);
+  if(h.x===f.x&&h.y===f.y){sc++;place();document.getElementById("ss").textContent="স্কোর: "+bn(sc)}else sn.pop();
+  paint();
+ },150);
+ document.getElementById("su").onclick=function(){go(0,-1)};document.getElementById("sd").onclick=function(){go(0,1)};
+ document.getElementById("sl").onclick=function(){go(-1,0)};document.getElementById("sr").onclick=function(){go(1,0)};
+ document.getElementById("sag").onclick=function(){clearInterval(tm);gSnake(box)};
+ paint();
+}
+function gameView(a){
+ var g=S.gm,top='<div class="top"><button class="ghost" id="gback">← '+(g==="menu"?"খাতায় ফিরুন":"খেলার তালিকা")+'</button></div>';
+ if(g==="menu"){
+  a.innerHTML=top+'<h1 style="margin-top:14px">🎮 অবসরের খেলা</h1><p class="msg" style="margin-bottom:12px">খদ্দের না থাকলে একটু মন ভালো করুন। সব খেলা ফ্রি, নেট ছাড়াই চলে।</p><button class="item" data-gm="mem"><span>🧠 স্মৃতি-কার্ড<small>একই ছবির জোড়া মেলান</small></span></button><button class="item" data-gm="ttt"><span>❌⭕ টিক-ট্যাক-টো<small>কম্পিউটারের সাথে খেলুন</small></span></button><button class="item" data-gm="num"><span>🔢 সংখ্যা অনুমান<small>১ থেকে ১০০-র গোপন সংখ্যা ধরুন</small></span></button><button class="item" data-gm="car"><span>🚗 গাড়ি দৌড়<small>অন্য গাড়ির ধাক্কা এড়িয়ে চালান</small></span></button><button class="item" data-gm="snk"><span>🐍 সাপ খেলা<small>ফল খেয়ে সাপকে বড় করুন</small></span></button>';
+  Array.prototype.forEach.call(a.querySelectorAll("[data-gm]"),function(b){b.onclick=function(){S.gm=b.dataset.gm;render();window.scrollTo(0,0)}});
+ }else{
+  var ti={mem:"🧠 স্মৃতি-কার্ড",ttt:"❌⭕ টিক-ট্যাক-টো",num:"🔢 সংখ্যা অনুমান",car:"🚗 গাড়ি দৌড়",snk:"🐍 সাপ খেলা"}[g];
+  a.innerHTML=top+'<h1 style="margin-top:14px">'+ti+'</h1><div id="gbox"></div>';
+  var box=document.getElementById("gbox");({mem:gMem,ttt:gTtt,num:gNum,car:gCar,snk:gSnake}[g])(box);
+ }
+ document.getElementById("gback").onclick=function(){S.gm=g==="menu"?null:"menu";render()};
+}
+function groupView(a){
+ var o=S.group==="owing";
+ var rows=S.c.map(function(c){var d=0,p=0,last=0,lp=0;c.tx.forEach(function(t){if(t.t==="due"){d+=t.amt;if(t.d>last)last=t.d}else{p+=t.amt;if(t.d>lp)lp=t.d}});return{c:c,d:d,p:p,b:d-p,last:last,lp:lp}}).filter(function(r){return r.d>0&&(o?r.b>0:r.b<=0)});
+ var h='<div class="top"><button class="ghost" id="gb">← ফিরুন</button></div><h1 style="margin-top:14px">'+(o?"এখনো বাকি আছে":"পুরো শোধ করেছে")+' · '+bn(rows.length)+' জন</h1>';
+ if(!rows.length)h+='<div class="empty">কেউ নেই।</div>';
+ rows.forEach(function(r){
+  h+='<div class="card"><button class="item" data-id="'+r.c.id+'" style="margin:0 0 8px"><span>'+esc(r.c.name)+'<small>'+(o?'শেষ বাকি: '+fmt(r.last):'শেষ জমা: '+fmt(r.lp))+'</small></span><span class="'+(o?"due":"paid")+'">৳ '+bn(o?r.b:r.p)+'<small>'+(o?"বাকি আছে":"মোট জমা")+'</small></span></button>';
+  if(!o)r.c.tx.filter(function(t){return t.t==="paid"}).sort(function(x,y){return y.d-x.d}).forEach(function(t){h+='<div class="tx"><span>জমা · '+fmt(t.d)+'</span><span class="paid">৳ '+bn(t.amt)+'</span></div>'});
+  else h+='<div class="tx"><span>মোট বাকি দেওয়া</span><span>৳ '+bn(r.d)+'</span></div><div class="tx"><span>এ পর্যন্ত জমা</span><span>৳ '+bn(r.p)+'</span></div>';
+  h+='</div>'});
+ a.innerHTML=h;
+ document.getElementById("gb").onclick=function(){S.group=null;render()};
+ Array.prototype.forEach.call(a.querySelectorAll(".item"),function(b){b.onclick=function(){S.view=b.dataset.id;S.type=null;S.ask=false;render();window.scrollTo(0,0)}});
+}
+function detail(a,c){
+ if(!c){S.view=null;return home(a)}
+ var b=bal(c);
+ var h='<div class="top"><button class="ghost" id="back">← ফিরুন</button><button class="ghost" id="del">'+(S.ask?"নিশ্চিত? আবার চাপুন":"মুছুন")+'</button></div>'+
+ '<h1 style="margin-top:14px">'+esc(c.name)+'</h1><div class="total"><small>'+(b>0?"এর কাছে পাবেন":b<0?"অগ্রিম জমা আছে":"হিসাব শোধ")+'</small><b>৳ '+bn(Math.abs(b))+'</b></div>'+
+ (c.ph?'<div class="row"><button id="cpn" style="flex:1">📞 কল করুন</button><button id="cpm" class="ghost" style="flex:1" data-m="'+(b>0?esc('আসসালামু আলাইকুম, আপনার কাছে আমার ৳'+bn(b)+' বাকি আছে। সুবিধামতো পরিশোধ করবেন।'):'')+'">💬 WhatsApp</button><button id="cps" class="ghost" style="flex:1">✉️ SMS</button></div><p class="msg" id="cpmsg">নম্বর: '+esc(c.ph)+'</p>':'')+
+ '<div class="row"><input id="phe" type="tel" inputmode="tel" placeholder="ফোন নম্বর" value="'+esc(c.ph||'')+'"><button class="ghost" id="phs">সংরক্ষণ</button></div>'+
+ '<div class="row"><button class="red" id="d" style="flex:1">বাকি দিলাম</button><button id="p" style="flex:1">জমা নিলাম</button></div>';
+ if(S.type)h+='<div class="card"><b>'+(S.type==="due"?"নতুন বাকি":"টাকা জমা")+'</b><div class="row"><input id="amt" type="number" inputmode="decimal" min="0" placeholder="টাকার পরিমাণ"></div><p class="msg" style="margin:8px 0 2px">তারিখ</p><input id="dt" type="date" value="'+today()+'" style="margin-bottom:8px"><input id="note" placeholder="নোট (ঐচ্ছিক)"><div class="row"><button id="ok">সংরক্ষণ করুন</button><button class="ghost" id="no">বাতিল</button></div><p class="msg" id="err"></p></div>';
+ h+='<div class="card">';
+ if(!c.tx.length)h+='<div class="empty">কোনো লেনদেন নেই।</div>';
+ c.tx.slice().sort(function(x,y){return y.d-x.d}).forEach(function(t){
+  h+='<div class="tx"><span>'+(t.t==="due"?"বাকি দেওয়া":"জমা নেওয়া")+' · '+fmt(t.d)+'<small>'+(t.n?esc(t.n):"")+'</small></span><span class="'+(t.t==="due"?"due":"paid")+'">'+(t.t==="due"?"+":"−")+' ৳ '+bn(t.amt)+'</span></div>'});
+ h+='</div>';
+ a.innerHTML=h;
+ document.getElementById("back").onclick=function(){S.view=null;render()};
+ document.getElementById("phs").onclick=function(){c.ph=document.getElementById("phe").value.trim();save();render()};
+ var num=function(){return (c.ph||"").replace(/[^\d+]/g,"")};
+ var wa=function(){var d=(c.ph||"").replace(/\D/g,"");if(d.indexOf("00")===0)d=d.slice(2);else if(d[0]==="0")d="88"+d;return d};
+ var txt=function(){var x=document.getElementById("cpm");return (x&&x.dataset.m)||"আসসালামু আলাইকুম"};
+ var n=document.getElementById("cpn");if(n)n.onclick=function(){location.href="tel:"+num()};
+ var m=document.getElementById("cpm");if(m)m.onclick=function(){window.open("https://wa.me/"+wa()+"?text="+encodeURIComponent(txt()),"_blank")};
+ var sm=document.getElementById("cps");if(sm)sm.onclick=function(){location.href="sms:"+num()+"?body="+encodeURIComponent(txt())};
+ document.getElementById("del").onclick=function(){if(!S.ask){S.ask=true;render();return}S.c=S.c.filter(function(x){return x.id!==c.id});S.view=null;S.ask=false;save();render()};
+ document.getElementById("d").onclick=function(){S.type="due";render();document.getElementById("amt").focus()};
+ document.getElementById("p").onclick=function(){S.type="paid";render();document.getElementById("amt").focus()};
+ if(S.type){
+  document.getElementById("no").onclick=function(){S.type=null;render()};
+  document.getElementById("ok").onclick=function(){var v=parseFloat(document.getElementById("amt").value);
+   if(!(v>0)){document.getElementById("err").textContent="সঠিক টাকার পরিমাণ লিখুন।";return}
+   var dv=document.getElementById("dt").value;var dd=dv?new Date(dv+"T12:00:00").getTime():Date.now();c.tx.push({t:S.type,amt:v,n:document.getElementById("note").value.trim(),d:dd});S.type=null;save();render()};
+ }
+}
+var dp=null;
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;var b=document.getElementById("inst");if(b)b.style.display="block"});
+window.addEventListener("appinstalled",function(){dp=null;var b=document.getElementById("inst");if(b)b.style.display="none"});
+document.getElementById("inst").onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.then(function(){dp=null;document.getElementById("inst").style.display="none"})};
+if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
+load();render();
+</script>
+</body>
+</html>
